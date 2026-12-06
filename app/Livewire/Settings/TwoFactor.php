@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Settings;
 
+use App\Livewire\Concerns\ShowsAlerts;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
 use Livewire\Attributes\Layout;
@@ -11,6 +12,8 @@ use PragmaRX\Google2FA\Google2FA;
 #[Layout('components.layouts.app.frontend')]
 class TwoFactor extends Component
 {
+    use ShowsAlerts;
+
     public bool $showingQrCode = false;
 
     public bool $showingRecoveryCodes = false;
@@ -76,10 +79,7 @@ class TwoFactor extends Component
         $this->showingRecoveryCodes = true;
         $this->code = '';
 
-        $this->dispatch('alert', [
-            'type' => 'success',
-            'message' => __('settings.two_factor_enabled_alert'),
-        ]);
+        $this->alert('success', __('settings.two_factor_enabled_alert'));
     }
 
     /**
@@ -91,10 +91,7 @@ class TwoFactor extends Component
 
         // Only allow showing recovery codes if they haven't been viewed yet
         if ($user->hasViewedRecoveryCodes()) {
-            $this->dispatch('alert', [
-                'type' => 'error',
-                'message' => __('settings.recovery_codes_viewed_once'),
-            ]);
+            $this->alert('error', __('settings.recovery_codes_viewed_once'));
 
             return;
         }
@@ -125,10 +122,7 @@ class TwoFactor extends Component
         $this->recoveryCodes = $recoveryCodes;
         $this->showingRecoveryCodes = true;
 
-        $this->dispatch('alert', [
-            'type' => 'success',
-            'message' => __('settings.recovery_codes_regenerated'),
-        ]);
+        $this->alert('success', __('settings.recovery_codes_regenerated'));
     }
 
     /**
@@ -147,10 +141,7 @@ class TwoFactor extends Component
         $this->showingQrCode = false;
         $this->showingRecoveryCodes = false;
 
-        $this->dispatch('alert', [
-            'type' => 'success',
-            'message' => __('settings.two_factor_disabled_alert'),
-        ]);
+        $this->alert('success', __('settings.two_factor_disabled_alert'));
     }
 
     /**

@@ -3,15 +3,15 @@
 namespace App\Livewire\Teams;
 
 use App\Livewire\Actions\CreateTeam as CreateTeamAction;
+use App\Livewire\Concerns\ShowsAlerts;
 use Illuminate\Contracts\View\View;
-use Jantinnerezo\LivewireAlert\LivewireAlert;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 
 class CreateTeam extends Component
 {
-    use LivewireAlert;
+    use ShowsAlerts;
 
     #[Validate('required|string|max:255')]
     public string $name = '';

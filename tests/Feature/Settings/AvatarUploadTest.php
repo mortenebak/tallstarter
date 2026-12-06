@@ -1,11 +1,12 @@
 <?php
 
 use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
-use Livewire\Volt\Volt;
+use Livewire\Livewire;
 
-uses(\Illuminate\Foundation\Testing\RefreshDatabase::class);
+uses(RefreshDatabase::class);
 
 test('avatar can be uploaded and is stored on the user', function (): void {
     Storage::fake('public');
@@ -14,7 +15,7 @@ test('avatar can be uploaded and is stored on the user', function (): void {
 
     $this->actingAs($user);
 
-    $response = Volt::test('settings.profile')
+    $response = Livewire::test('settings.profile')
         ->set('avatar', UploadedFile::fake()->image('avatar.png'));
 
     $response->assertHasNoErrors();
@@ -35,7 +36,7 @@ test('replacing the avatar deletes the old file', function (): void {
 
     $this->actingAs($user);
 
-    $response = Volt::test('settings.profile')
+    $response = Livewire::test('settings.profile')
         ->set('avatar', UploadedFile::fake()->image('new.png'));
 
     $response->assertHasNoErrors();
@@ -56,7 +57,7 @@ test('avatar can be removed', function (): void {
 
     $this->actingAs($user);
 
-    $response = Volt::test('settings.profile')
+    $response = Livewire::test('settings.profile')
         ->call('removeAvatar');
 
     $response->assertHasNoErrors();
@@ -72,7 +73,7 @@ test('a non-image file is rejected', function (): void {
 
     $this->actingAs($user);
 
-    $response = Volt::test('settings.profile')
+    $response = Livewire::test('settings.profile')
         ->set('avatar', UploadedFile::fake()->create('document.pdf', 100, 'application/pdf'));
 
     $response->assertHasErrors(['avatar']);
@@ -87,7 +88,7 @@ test('an image larger than 2MB is rejected', function (): void {
 
     $this->actingAs($user);
 
-    $response = Volt::test('settings.profile')
+    $response = Livewire::test('settings.profile')
         ->set('avatar', UploadedFile::fake()->image('huge.png')->size(3000));
 
     $response->assertHasErrors(['avatar' => 'max']);
@@ -118,7 +119,7 @@ test('avatar file is deleted when the account is deleted', function (): void {
 
     $this->actingAs($user);
 
-    $response = Volt::test('settings.delete-user-form')
+    $response = Livewire::test('settings.delete-user-form')
         ->set('password', 'password')
         ->call('deleteUser');
 
