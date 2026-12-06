@@ -3,8 +3,9 @@
 use App\Livewire\Actions\CreateTeam;
 use App\Models\Team;
 use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 
-uses(\Illuminate\Foundation\Testing\RefreshDatabase::class);
+uses(RefreshDatabase::class);
 
 it('creates a team and adds creator as admin', function (): void {
     $user = User::factory()->create();

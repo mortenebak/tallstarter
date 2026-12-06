@@ -1,38 +1,62 @@
 <?php
 
+use App\Http\Controllers\ImpersonationController;
+use App\Livewire\Actions\AcceptTeamInvitation;
+use App\Livewire\Admin\Permissions;
+use App\Livewire\Admin\Permissions\CreatePermission;
+use App\Livewire\Admin\Permissions\EditPermission;
+use App\Livewire\Admin\Roles;
+use App\Livewire\Admin\Roles\CreateRole;
+use App\Livewire\Admin\Roles\EditRole;
+use App\Livewire\Admin\Users;
+use App\Livewire\Admin\Users\CreateUser;
+use App\Livewire\Admin\Users\EditUser;
+use App\Livewire\Admin\Users\ViewUser;
+use App\Livewire\Dashboard;
+use App\Livewire\Home;
+use App\Livewire\Settings\Appearance;
+use App\Livewire\Settings\Locale;
+use App\Livewire\Settings\Password;
+use App\Livewire\Settings\Profile;
+use App\Livewire\Settings\TwoFactor;
+use App\Livewire\Teams\CreateTeam;
+use App\Livewire\Teams\Index;
+use App\Livewire\Teams\ManageTeam;
+use App\Models\TeamInvitation;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', \App\Livewire\Home::class)->name('home');
+Route::get('/', Home::class)->name('home');
 
-Route::get('/dashboard', \App\Livewire\Dashboard::class)->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/dashboard', Dashboard::class)->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware(['auth'])->group(function (): void {
 
     // Impersonations
-    Route::post('/impersonate/{user}', [\App\Http\Controllers\ImpersonationController::class, 'store'])->name('impersonate.store')->middleware('can:impersonate');
-    Route::delete('/impersonate/stop', [\App\Http\Controllers\ImpersonationController::class, 'destroy'])->name('impersonate.destroy');
+    Route::post('/impersonate/{user}', [ImpersonationController::class, 'store'])->name('impersonate.store')->middleware('can:impersonate');
+    Route::delete('/impersonate/stop', [ImpersonationController::class, 'destroy'])->name('impersonate.destroy');
 
     // Settings
     Route::redirect('settings', 'settings/profile');
-    Route::get('settings/profile', \App\Livewire\Settings\Profile::class)->name('settings.profile');
-    Route::get('settings/password', \App\Livewire\Settings\Password::class)->name('settings.password');
-    Route::get('settings/two-factor', \App\Livewire\Settings\TwoFactor::class)->name('settings.two-factor');
-    Route::get('settings/appearance', \App\Livewire\Settings\Appearance::class)->name('settings.appearance');
-    Route::get('settings/locale', \App\Livewire\Settings\Locale::class)->name('settings.locale');
+    Route::get('settings/profile', Profile::class)->name('settings.profile');
+    Route::get('settings/password', Password::class)->name('settings.password');
+    Route::get('settings/two-factor', TwoFactor::class)->name('settings.two-factor');
+    Route::get('settings/appearance', Appearance::class)->name('settings.appearance');
+    Route::get('settings/locale', Locale::class)->name('settings.locale');
 
     // Teams
     if (config('teams.enabled')) {
         Route::prefix('teams')->as('teams.')->group(function (): void {
-            Route::get('/', \App\Livewire\Teams\Index::class)->name('index');
-            Route::get('/create', \App\Livewire\Teams\CreateTeam::class)->name('create');
-            Route::get('/{team}', \App\Livewire\Teams\ManageTeam::class)->name('manage');
-            Route::get('/invitations/{invitation}/accept', function (\Illuminate\Http\Request $request, \App\Models\TeamInvitation $invitation) {
+            Route::get('/', Index::class)->name('index');
+            Route::get('/create', CreateTeam::class)->name('create');
+            Route::get('/{team}', ManageTeam::class)->name('manage');
+            Route::get('/invitations/{invitation}/accept', function (Request $request, TeamInvitation $invitation) {
                 try {
-                    app(\App\Livewire\Actions\AcceptTeamInvitation::class)($invitation, (string) $request->query('token'));
+                    app(AcceptTeamInvitation::class)($invitation, (string) $request->query('token'));
                     session()->flash('success', __('teams.invitation_accepted'));
 
                     return redirect()->route('teams.index');
-                } catch (\Exception $e) {
+                } catch (Exception $e) {
                     session()->flash('error', $e->getMessage());
 
                     return redirect()->route('teams.index');
@@ -43,17 +67,17 @@ Route::middleware(['auth'])->group(function (): void {
 
     // Admin
     Route::prefix('admin')->as('admin.')->group(function (): void {
-        Route::get('/', \App\Livewire\Admin\Index::class)->middleware(['auth', 'verified'])->name('index')->middleware('can:access dashboard');
-        Route::get('/users', \App\Livewire\Admin\Users::class)->name('users.index')->middleware('can:view users');
-        Route::get('/users/create', \App\Livewire\Admin\Users\CreateUser::class)->name('users.create')->middleware('can:create users');
-        Route::get('/users/{user}', \App\Livewire\Admin\Users\ViewUser::class)->name('users.show')->middleware('can:view users');
-        Route::get('/users/{user}/edit', \App\Livewire\Admin\Users\EditUser::class)->name('users.edit')->middleware('can:update users');
-        Route::get('/roles', \App\Livewire\Admin\Roles::class)->name('roles.index')->middleware('can:view roles');
-        Route::get('/roles/create', \App\Livewire\Admin\Roles\CreateRole::class)->name('roles.create')->middleware('can:create roles');
-        Route::get('/roles/{role}/edit', \App\Livewire\Admin\Roles\EditRole::class)->name('roles.edit')->middleware('can:update roles');
-        Route::get('/permissions', \App\Livewire\Admin\Permissions::class)->name('permissions.index')->middleware('can:view permissions');
-        Route::get('/permissions/create', \App\Livewire\Admin\Permissions\CreatePermission::class)->name('permissions.create')->middleware('can:create permissions');
-        Route::get('/permissions/{permission}/edit', \App\Livewire\Admin\Permissions\EditPermission::class)->name('permissions.edit')->middleware('can:update permissions');
+        Route::get('/', App\Livewire\Admin\Index::class)->middleware(['auth', 'verified'])->name('index')->middleware('can:access dashboard');
+        Route::get('/users', Users::class)->name('users.index')->middleware('can:view users');
+        Route::get('/users/create', CreateUser::class)->name('users.create')->middleware('can:create users');
+        Route::get('/users/{user}', ViewUser::class)->name('users.show')->middleware('can:view users');
+        Route::get('/users/{user}/edit', EditUser::class)->name('users.edit')->middleware('can:update users');
+        Route::get('/roles', Roles::class)->name('roles.index')->middleware('can:view roles');
+        Route::get('/roles/create', CreateRole::class)->name('roles.create')->middleware('can:create roles');
+        Route::get('/roles/{role}/edit', EditRole::class)->name('roles.edit')->middleware('can:update roles');
+        Route::get('/permissions', Permissions::class)->name('permissions.index')->middleware('can:view permissions');
+        Route::get('/permissions/create', CreatePermission::class)->name('permissions.create')->middleware('can:create permissions');
+        Route::get('/permissions/{permission}/edit', EditPermission::class)->name('permissions.edit')->middleware('can:update permissions');
     });
 });
 

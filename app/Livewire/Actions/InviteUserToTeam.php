@@ -6,6 +6,7 @@ use App\Models\Team;
 use App\Models\TeamInvitation;
 use App\Models\User;
 use App\Notifications\TeamInvitationNotification;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\ValidationException;
@@ -21,7 +22,7 @@ class InviteUserToTeam
 
         // Validate the user can invite to this team
         if (! $team->isAdmin($user)) {
-            throw new \Illuminate\Auth\Access\AuthorizationException(__('teams.must_be_admin'));
+            throw new AuthorizationException(__('teams.must_be_admin'));
         }
 
         // Validate role

@@ -3,6 +3,7 @@
 namespace App\Livewire\Actions;
 
 use App\Models\Team;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\Auth;
 
 class SwitchTeam
@@ -15,7 +16,7 @@ class SwitchTeam
         $user = Auth::user();
 
         if (! $user->belongsToTeam($team)) {
-            throw new \Illuminate\Auth\Access\AuthorizationException(__('teams.not_a_member'));
+            throw new AuthorizationException(__('teams.not_a_member'));
         }
 
         $user->update(['current_team_id' => $team->id]);

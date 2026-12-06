@@ -4,11 +4,13 @@ use App\Livewire\Teams\ManageTeam;
 use App\Models\Team;
 use App\Models\TeamInvitation;
 use App\Models\User;
+use App\Notifications\TeamInvitationNotification;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Notification;
 use Livewire\Livewire;
 
-uses(\Illuminate\Foundation\Testing\RefreshDatabase::class);
+uses(RefreshDatabase::class);
 
 beforeEach(function () {
     Config::set('teams.enabled', true);
@@ -60,7 +62,7 @@ it('allows admin to invite users to team', function (): void {
         ->assertHasNoErrors();
 
     expect(TeamInvitation::where('team_id', $team->id)->where('email', 'newuser@example.com')->exists())->toBeTrue();
-    Notification::assertSentTimes(\App\Notifications\TeamInvitationNotification::class, 1);
+    Notification::assertSentTimes(TeamInvitationNotification::class, 1);
 });
 
 it('prevents non-admin from inviting users', function (): void {

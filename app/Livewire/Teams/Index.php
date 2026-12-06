@@ -4,6 +4,7 @@ namespace App\Livewire\Teams;
 
 use App\Livewire\Actions\SwitchTeam as SwitchTeamAction;
 use App\Models\Team;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
@@ -25,7 +26,7 @@ class Index extends Component
             app(SwitchTeamAction::class)($team);
 
             $this->dispatch('team-switched');
-        } catch (\Illuminate\Auth\Access\AuthorizationException $e) {
+        } catch (AuthorizationException $e) {
             $this->addError('team', $e->getMessage());
         } catch (\Exception $e) {
             $this->addError('team', $e->getMessage());
