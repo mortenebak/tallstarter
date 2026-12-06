@@ -5,6 +5,8 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Storage;
@@ -67,9 +69,9 @@ class User extends Authenticatable // implements MustVerifyEmail
     /**
      * Get the teams that the user belongs to.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany<Team, $this>
+     * @return BelongsToMany<Team, $this>
      */
-    public function teams(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    public function teams(): BelongsToMany
     {
         return $this->belongsToMany(Team::class)
             ->withPivot('role')
@@ -79,9 +81,9 @@ class User extends Authenticatable // implements MustVerifyEmail
     /**
      * Get the current team.
      *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo<Team, $this>
+     * @return BelongsTo<Team, $this>
      */
-    public function currentTeam(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    public function currentTeam(): BelongsTo
     {
         return $this->belongsTo(Team::class, 'current_team_id');
     }

@@ -2,10 +2,11 @@
 
 use App\Livewire\Settings\TwoFactor;
 use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Livewire\Livewire;
 use PragmaRX\Google2FA\Google2FA;
 
-uses(\Illuminate\Foundation\Testing\RefreshDatabase::class);
+uses(RefreshDatabase::class);
 
 test('two factor settings page can be rendered', function (): void {
     $user = User::factory()->create();

@@ -5,18 +5,19 @@ namespace App\Livewire\Teams;
 use App\Livewire\Actions\ChangeTeamMemberRole;
 use App\Livewire\Actions\InviteUserToTeam;
 use App\Livewire\Actions\RemoveUserFromTeam;
+use App\Livewire\Concerns\ShowsAlerts;
 use App\Models\Team;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
-use Jantinnerezo\LivewireAlert\LivewireAlert;
+use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Validate;
 use Livewire\Component;
 
 class ManageTeam extends Component
 {
-    use LivewireAlert;
+    use ShowsAlerts;
 
     public Team $team;
 
@@ -76,7 +77,7 @@ class ManageTeam extends Component
             $this->inviteRole = 'member';
 
             $this->team->refresh();
-        } catch (\Illuminate\Validation\ValidationException $e) {
+        } catch (ValidationException $e) {
             $this->addError('inviteEmail', $e->getMessage());
         } catch (\Exception $e) {
             $this->addError('error', $e->getMessage());
@@ -123,7 +124,7 @@ class ManageTeam extends Component
             $this->newRole = 'member';
 
             $this->team->refresh();
-        } catch (\Illuminate\Validation\ValidationException $e) {
+        } catch (ValidationException $e) {
             $errors = $e->errors();
             foreach ($errors as $key => $messages) {
                 $this->addError($key, $messages[0] ?? $e->getMessage());
@@ -158,7 +159,7 @@ class ManageTeam extends Component
             $this->alert('success', __('teams.user_removed'));
 
             $this->team->refresh();
-        } catch (\Illuminate\Validation\ValidationException $e) {
+        } catch (ValidationException $e) {
             $errors = $e->errors();
             foreach ($errors as $key => $messages) {
                 $this->addError($key, $messages[0] ?? $e->getMessage());

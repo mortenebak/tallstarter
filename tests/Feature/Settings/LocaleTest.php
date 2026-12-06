@@ -1,9 +1,10 @@
 <?php
 
 use App\Models\User;
-use Livewire\Volt\Volt;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Livewire;
 
-uses(\Illuminate\Foundation\Testing\RefreshDatabase::class);
+uses(RefreshDatabase::class);
 
 test('locale page is displayed', function (): void {
     $this->actingAs(User::factory()->create(['locale' => 'en']));
@@ -20,7 +21,7 @@ test('locale can be updated and persists on the user', function (): void {
 
     $this->actingAs($user);
 
-    $response = Volt::test('settings.locale')
+    $response = Livewire::test('settings.locale')
         ->assertSet('locale', 'en')
         ->set('locale', 'da')
         ->call('updateLocale');
@@ -37,7 +38,7 @@ test('updated locale is applied on subsequent requests', function (): void {
 
     $this->actingAs($user);
 
-    Volt::test('settings.locale')
+    Livewire::test('settings.locale')
         ->set('locale', 'da')
         ->call('updateLocale')
         ->assertHasNoErrors();
@@ -52,7 +53,7 @@ test('locale must be a supported locale', function (string $invalidLocale) {
 
     $this->actingAs($user);
 
-    Volt::test('settings.locale')
+    Livewire::test('settings.locale')
         ->set('locale', $invalidLocale)
         ->call('updateLocale')
         ->assertHasErrors(['locale']);

@@ -15,7 +15,7 @@ This Starter kit contains my starting point when developing a new Laravel projec
 - ✅ **Social Login** (Google, Facebook, Twitter/X)
 - ✅ **Localization** options
 - ✅ Separate **Dashboard for Super Admins**
-- ✅ Updated for Laravel 12.0 **and** Livewire 3.0
+- ✅ Updated for Laravel 13 **and** Livewire 4
 
 
 ### Admin dashboard view:
@@ -37,8 +37,8 @@ Among other things, it also includes:
 -   [Laravel Pint](https://github.com/laravel/pint) for code style fixes
 -   [PestPHP](https://pestphp.com) for testing
 -   [missing-livewire-assertions](https://github.com/christophrumpel/missing-livewire-assertions) for extra testing of Livewire components by [Christoph Rumpel](https://github.com/christophrumpel)
--   [LivewireAlerts](https://github.com/jantinnerezo/livewire-alert) for SweetAlerts
--   [Spatie Roles & Permissions](https://spatie.be/docs/laravel-permission/v5/introduction) for user roles and permissions
+-   [SweetAlert2](https://sweetalert2.github.io) toasts through the `ShowsAlerts` trait (`$this->alert()` and `$this->flash()`)
+-   [Spatie Roles & Permissions](https://spatie.be/docs/laravel-permission/v8/introduction) for user roles and permissions
 -   [Google2FA](https://github.com/antonioribeiro/google2fa) for Two-Factor Authentication (TOTP)
 -   [Strict Eloquent Models](https://planetscale.com/blog/laravels-safety-mechanisms) for safety
 -   [Laravel Debugbar](https://github.com/barryvdh/laravel-debugbar) for debugging
@@ -51,7 +51,7 @@ I'm considering adding the following features, depending on my clients' most com
 
 # Requirements
 
-- PHP 8.2 or higher (8.2, 8.3, 8.4, or 8.5)
+- PHP 8.4 or higher (8.4 or 8.5)
 - [Composer](https://getcomposer.org)
 - Node.js 22+ and npm
 

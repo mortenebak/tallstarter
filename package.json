@@ -7,17 +7,16 @@
         "dev": "vite"
     },
     "dependencies": {
-        "@tailwindcss/vite": "^4.0.7",
-        "autoprefixer": "^10.4.20",
-        "axios": "^1.13.5",
-        "concurrently": "^9.0.1",
-        "laravel-vite-plugin": "^1.0",
-        "tailwindcss": "^4.0.7",
-        "vite": "^6.4"
+        "@tailwindcss/vite": "^4.3.5",
+        "autoprefixer": "^10.7.1",
+        "axios": "^1.22.0",
+        "concurrently": "^10.1.0",
+        "laravel-vite-plugin": "^3.2.1",
+        "tailwindcss": "^4.3.5",
+        "vite": "^8.4.1"
     },
     "optionalDependencies": {
-        "@rollup/rollup-linux-x64-gnu": "4.9.5",
-        "@tailwindcss/oxide-linux-x64-gnu": "^4.0.1",
-        "lightningcss-linux-x64-gnu": "^1.29.1"
+        "@tailwindcss/oxide-linux-x64-gnu": "^4.3.5",
+        "lightningcss-linux-x64-gnu": "^1.33.0"
     }
 }

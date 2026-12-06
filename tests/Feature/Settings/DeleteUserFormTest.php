@@ -1,16 +1,17 @@
 <?php
 
 use App\Models\User;
-use Livewire\Volt\Volt;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Livewire\Livewire;
 
-uses(\Illuminate\Foundation\Testing\RefreshDatabase::class);
+uses(RefreshDatabase::class);
 
 test('account is deleted and user is logged out when the correct password is provided', function (): void {
     $user = User::factory()->create();
 
     $this->actingAs($user);
 
-    $response = Volt::test('settings.delete-user-form')
+    $response = Livewire::test('settings.delete-user-form')
         ->set('password', 'password')
         ->call('deleteUser');
 
@@ -27,7 +28,7 @@ test('account is not deleted when the wrong password is provided', function (): 
 
     $this->actingAs($user);
 
-    $response = Volt::test('settings.delete-user-form')
+    $response = Livewire::test('settings.delete-user-form')
         ->set('password', 'wrong-password')
         ->call('deleteUser');
 
@@ -42,7 +43,7 @@ test('password is required to delete the account', function (): void {
 
     $this->actingAs($user);
 
-    Volt::test('settings.delete-user-form')
+    Livewire::test('settings.delete-user-form')
         ->set('password', '')
         ->call('deleteUser')
         ->assertHasErrors(['password' => 'required']);

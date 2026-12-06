@@ -4,7 +4,7 @@ Thank you for considering contributing to Tallstarter! Contributions of all kind
 
 ## Local Setup
 
-Requirements: PHP 8.2+, Composer, and Node.js 22+.
+Requirements: PHP 8.4+, Composer, and Node.js 22+.
 
 1. Fork the repository on GitHub and clone your fork:
 

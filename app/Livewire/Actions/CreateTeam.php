@@ -3,6 +3,7 @@
 namespace App\Livewire\Actions;
 
 use App\Models\Team;
+use Illuminate\Auth\AuthenticationException;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
@@ -16,7 +17,7 @@ class CreateTeam
         $user = Auth::user();
 
         if (! $user) {
-            throw new \Illuminate\Auth\AuthenticationException('User must be authenticated to create a team.');
+            throw new AuthenticationException('User must be authenticated to create a team.');
         }
 
         $team = Team::query()->create([

@@ -4,6 +4,7 @@ namespace App\Livewire\Actions;
 
 use App\Models\Team;
 use App\Models\User;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 
@@ -18,7 +19,7 @@ class RemoveUserFromTeam
 
         // Validate the user can remove from this team
         if (! $team->isAdmin($user)) {
-            throw new \Illuminate\Auth\Access\AuthorizationException(__('teams.must_be_admin'));
+            throw new AuthorizationException(__('teams.must_be_admin'));
         }
 
         // Cannot remove self
